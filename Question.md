@@ -78,3 +78,25 @@ An interface is preferred when we want to define a common contract that differen
   
 
 </details>
+<details>
+  <summary>3.Explain different generations in Garbage Collection.</summary>
+  - In .NET Garbage Collection divides managed object into three generations :  Understand through example of the reception dinner ( dinner k baad water bottle , tissue can be reused)
+  1 . Generation 0 (Gen 0) 
+  2. Generation 1 (Gen 1) -
+  3. Generation 2 (Gen 2)
+
+ 1. Generation 0 ( Gen 0) - Marking phase
+  - Here marking of reuable(live) obj/var is done and live obj/var are promoted for gen 1 phase .
+  -  Non-marked(garbage) obj/var is clean by the garbage collector .
+  -  All of the object that are not on the list of live objects are potentially deleted from the heap memory.
+  -  example : G R G R R G R G G R ( G-> garbage , R-> Reusable)
+
+2. Generation 1 ( Gen 1 ) - Relocating phase 
+   - Contained object that survive Gen 0 collection .
+   - reference of live(that is currently in use) obj/var are updated.
+   - example : R  R R  R   R 
+3. Generation 2 ( Gen 2 ) - Compacting phase
+   - the heap get compacted in compacting phase as the space occupied by dead object is released and live objects remaining are moved.
+   - all the live object that remain after the garbage collections are moved towards the older end of the heap memory in their original order.
+   - example : RRRRR
+</details>
