@@ -28,7 +28,7 @@ An interface is preferred when we want to define a common contract that differen
 - **example:** Suppose your application open a database connection . After completing the database operation , you should release that connection instead of keeping it unnessarily occupied .
 
 - Practical example without IDisposable :
-  SqlConnection connection = new SqlConnection(connectionString);
+- SqlConnection connection = new SqlConnection(connectionString);
   connection.Open();
   SqlCommand command = new SqlCommand("SELECT * from Employee" , connection);
   command.ExecuteReader();
@@ -41,7 +41,7 @@ An interface is preferred when we want to define a common contract that differen
      1. Using Dispose() manually . 2. using the using statement(recommended)
      1. Using Dispose()
        **example:**
-        SqlConnection connection = new SqlConnection(connectionString);
+      -  SqlConnection connection = new SqlConnection(connectionString);
         try
         {
         connection.Open();
@@ -55,7 +55,7 @@ An interface is preferred when we want to define a common contract that differen
 
      2. Using the using statement ( recommended)
         **example:**
-        using(SqlConnection connection = new SqlConnection(connectionString))
+      -  using(SqlConnection connection = new SqlConnection(connectionString))
         {
         connection.Open();
         //perform databse operation
