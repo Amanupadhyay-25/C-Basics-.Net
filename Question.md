@@ -81,6 +81,7 @@ An interface is preferred when we want to define a common contract that differen
 <details>
   <summary>3.Explain different generations in Garbage Collection.</summary>
   - In .NET Garbage Collection divides managed object into three generations :  Understand through example of the reception dinner ( dinner k baad water bottle , tissue can be reused)
+  - NOTE : the memory to each Generation will be given by the Common Language Runtime ( CLR ) depending on the Project Size.
   1 . Generation 0 (Gen 0) 
   2. Generation 1 (Gen 1) -
   3. Generation 2 (Gen 2)
