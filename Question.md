@@ -20,18 +20,24 @@ An interface is preferred when we want to define a common contract that differen
 
 **Answer:**
 - IDisposable is a built-in interface in C# that provides a standard way to release **unmanaged** resources when we no longer need them.
-- It contain only one Method :
+- It contain only one Method : Dispose();
+  ```
   public IDisposable()
   {
   void Dispose();
   }
-- **example:** Suppose your application open a database connection . After completing the database operation , you should release that connection instead of keeping it unnessarily occupied .
+  ```
+- **example:**
+
+- Suppose your application open a database connection . After completing the database operation , you should release that connection instead of keeping it unnessarily occupied .
 
 - Practical example without IDisposable :
-- SqlConnection connection = new SqlConnection(connectionString);
+  ```
+  - SqlConnection connection = new SqlConnection(connectionString);
   connection.Open();
   SqlCommand command = new SqlCommand("SELECT * from Employee" , connection);
   command.ExecuteReader();
+  ```
 
   WHat is the problem here ?
   - We opened a database connection but we didnt explicitly close or dispose it .
@@ -40,8 +46,10 @@ An interface is preferred when we want to define a common contract that differen
    - there are two common approach to dispose connection :
      1. Using Dispose() manually . 2. using the using statement(recommended)
      1. Using Dispose()
+        
        **example:**
-      -  SqlConnection connection = new SqlConnection(connectionString);
+       ```
+      SqlConnection connection = new SqlConnection(connectionString);
         try
         {
         connection.Open();
@@ -51,15 +59,20 @@ An interface is preferred when we want to define a common contract that differen
         {
         connection.Dispose();
         }
+        ```
+       
+
      - Here , even if exception occur finalise block execute and disposes of the connection.
 
      2. Using the using statement ( recommended)
         **example:**
-      -  using(SqlConnection connection = new SqlConnection(connectionString))
+      ```   
+     using(SqlConnection connection = new SqlConnection(connectionString))
         {
         connection.Open();
         //perform databse operation
         }
+       ``` 
       - Once execution leaves the using block  , C# automatically calls the : connection.Dispose(); 
         
   
